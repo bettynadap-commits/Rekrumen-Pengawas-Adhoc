@@ -225,7 +225,11 @@ V.lapkec = async () => {
 /* ---------- aksi ---------- */
 const A = {
   mode: async () => { S.daftar = !S.daftar; tampil(); },
-  keluar: async () => { await sb.auth.signOut(); },
+    keluar: async () => {
+    try { sb.auth.signOut({scope: 'local'}).catch(() => {}); } catch (e) {}
+    [localStorage, sessionStorage].forEach(st => { try { Object.keys(st).filter(k => k.indexOf('sb-') === 0).forEach(k => st.removeItem(k)); } catch (e) {} });
+    setTimeout(() => location.reload(), 300);
+  },
   login: async () => {
     const email = $('le').value.trim(), pw = $('lp').value;
     if (!email || !pw) { toast('Isi email dan kata sandi.'); return; }
