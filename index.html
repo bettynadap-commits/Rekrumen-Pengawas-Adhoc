@@ -45,7 +45,7 @@ input[type=checkbox]{width:auto;margin-right:6px}
 </div></header>
 <main class="wrap" id="main"><p class="meta">Memuat...</p></main>
 <div class="toast" id="toast" hidden></div>
-
+<button class="btn alt" id="tombolKeluar" data-act="keluar" hidden style="position:fixed;right:12px;bottom:12px;z-index:10;box-shadow:0 1px 6px rgba(0,0,0,.3)">Keluar</button>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 "use strict";
@@ -95,6 +95,7 @@ const katSel = list => '<div class="field"><label for="ksel">Kategori</label><se
 /* ---------- sesi ---------- */
 async function mulai(){
   const {data:{session}} = await sb.auth.getSession();
+    $('tombolKeluar').hidden = !session;
   if (!session) { S.profile = null; return tampil(); }
   try { S.profile = await ok(sb.from('profiles').select().eq('id', session.user.id).single()); }
   catch (e) { S.profile = null; toast(galat(e)); }
